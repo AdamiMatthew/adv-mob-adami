@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "facebook_replication",
+			"path": "../.."
+		},
+		{
+			"name": "assets",
+			"path": "../../../../../Downloads/assets"
+		}
+	],
+	"settings": {}
+}

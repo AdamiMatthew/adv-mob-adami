@@ -1,23 +1,36 @@
 class Article {
-  final int userId;
-  final int id;
-  final String title;
-  final String body;
- 
+  String aid;
+  String name;
+  String title;
+  List<String> content;
+  bool isActive;
+
   Article({
-    required this.userId,
-    required this.id,
+    required this.aid,
+    required this.name,
+    required this.content,
+    required this.isActive,
     required this.title,
-    required this.body,
   });
- 
+
+  // Setter methods
+  set setTitle(String newTitle) {
+    title = newTitle;
+  }
+
+  set setContent(List<String> newContent) {
+    content = newContent;
+  }
+
   factory Article.fromJson(Map<String, dynamic> json) {
     return Article(
-      userId: json['user_id'] ?? json['userId'] ?? 0, // handle both APIs
-      id: json['id'],
-      title: json['title'] ?? '',
-      body: json['body'] ?? '',
+      aid: json['_id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      content: json['content'] != null
+          ? List<String>.from(json['content'].map((e) => e.toString()))
+          : <String>[],
+      isActive: json['isActive'] == true,
     );
   }
 }
- 
