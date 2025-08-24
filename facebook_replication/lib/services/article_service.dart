@@ -72,22 +72,4 @@ Future<Map<String, dynamic>> createArticle(dynamic article) async {
       );
     }
   }
-
-  // Delete
-  Future<void> deleteArticle(String id) async {
-    final response = await delete(
-      Uri.parse('$host/api/articles/$id'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-    );
- 
-    if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception(
-        'Failed to delete article: ${response.statusCode} ${response.body}',
-      );
-    }
-  }
 }
- 
